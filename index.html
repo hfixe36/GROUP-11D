@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EASTCSO Portal - Home</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body {
+            background-image: url('building.jpeg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .grid-container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(5px);
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            min-height: 100vh;
+            color: white;
+            padding: 0 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            background: transparent;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+        }
+
+        .logo-section { display: flex; align-items: center; gap: 10px; }
+        .logo-section img { width: 40px; height: 40px; border-radius: 50%; }
+        .logo-section h2 { color: #fff; font-size: 1.2rem; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            background: none;
+            border: none;
+            z-index: 1000;
+            padding: 5px;
+        }
+        .hamburger span {
+            width: 28px; height: 3px;
+            background: #fff;
+            margin: 4px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .nav-sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            padding: 80px 20px 30px 20px;
+            transition: left 0.3s ease;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-sidebar.active { left: 0; }
+        .nav-sidebar a {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 15px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .nav-sidebar a:hover {
+            background: rgba(255,255,255,0.1);
+            border-left: 3px solid #facc15;
+            color: #facc15;
+            padding-left: 20px;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 998;
+            display: none;
+        }
+        .sidebar-overlay.active { display: block; }
+
+        .nav-desktop { display: flex; gap: 15px; }
+        .nav-desktop a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+        .nav-desktop a:hover { color: #facc15; }
+
+        .main-container { display: flex; flex-direction: row; gap: 30px; padding: 30px 0; }
+        .content-area { flex: 2; }
+        .sidebar-area { flex: 1; }
+
+        h1 { color: #fff; font-size: 2.5rem; margin-bottom: 15px; }
+        h3 { color: #facc15; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; margin-bottom: 15px; }
+        .content-area > p { color: #e0e0e0; line-height: 1.6; font-size: 1.1rem; margin-bottom: 25px; }
+
+        .event-card, .announcement-item {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid #facc15;
+        }
+        .event-card h4, .announcement-item h4 { color: #0056b3; margin-bottom: 5px; }
+        .event-card p, .announcement-item p { font-size: 0.95rem; color: #555; margin-bottom: 5px; }
+        .meta-info { font-size: 0.8rem; color: #888; }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .nav-desktop { display: none; }
+            .hamburger { display: flex; }
+            .main-container { flex-direction: column; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <nav class="nav-sidebar" id="nav-sidebar">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">ℹ️ About Us</a>
+        <a href="leaders.html">👥 Leaders</a>
+        <a href="events.html">📅 All Events</a>
+        <a href="vote.html">🗳️ Vote</a>
+        <a href="feedback.html">💬 Give Feedback</a>
+        <a href="register.html">📝 Register</a>
+        <a href="admin.html">⚙️ Admin</a>
+    </nav>
+
+    <div class="grid-container">
+        <header>
+            <div class="logo-section">
+                <img src="logo.jpg.jpeg" alt="EASTC Logo">
+                <h2>EASTCSO PORTAL</h2>
+            </div>
+            
+            <nav class="nav-desktop">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="leaders.html">Leaders</a>
+                <a href="events.html">All Events</a>
+                <a href="vote.html">Vote</a>
+                <a href="feedback.html">Give Feedback</a>
+                <a href="register.html">Register</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+
+            <button class="hamburger" id="hamburger-btn">
+                <span></span><span></span><span></span>
+            </button>
+        </header>
+
+        <div class="main-container">
+            <div class="content-area">
+                <h1>Welcome to EASTCSO Portal</h1>
+                <p>The official digital platform of the EASTC Students' Government. Vote for your leaders, share feedback, and stay updated on all campus events and announcements.</p>
+                
+                <h3>🔴 Urgent Events (Less than 2 weeks away)</h3>
+                <div id="urgent-events"></div>
+            </div>
+
+            <div class="sidebar-area">
+                <h3>📢 Today's Announcements</h3>
+                <div id="home-announcements"></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2026 EASTC Students Organization. All rights reserved.</p>
+        </footer>
+    </div>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Leaders - EASTCSO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <nav class="nav-sidebar" id="nav-sidebar">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">ℹ️ About Us</a>
+        <a href="leaders.html">👥 Leaders</a>
+        <a href="events.html">📅 All Events</a>
+        <a href="vote.html">🗳️ Vote</a>
+        <a href="feedback.html">💬 Give Feedback</a>
+        <a href="register.html">📝 Register</a>
+        <a href="admin.html">⚙️ Admin</a>
+    </nav>
+
+    <div class="grid-container">
+        <header>
+            <div class="logo-section">
+                <img src="logo.jpg.jpeg" alt="EASTC Logo">
+                <h2>EASTCSO PORTAL</h2>
+            </div>
+            <nav class="nav-desktop">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="leaders.html">Leaders</a>
+                <a href="events.html">All Events</a>
+                <a href="vote.html">Vote</a>
+                <a href="feedback.html">Give Feedback</a>
+                <a href="register.html">Register</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+            <button class="hamburger" id="hamburger-btn">
+                <span></span><span></span><span></span>
+            </button>
+        </header>
+
+        <div class="main-container">
+            <div class="content-area">
+                <h2>Executive Council</h2>
+                
+                <div class="leader-card">
+                    <div class="leader-avatar">P</div>
+                    <div>
+                        <h4>JOHN K MANDE</h4>
+                        <p style="color:#666;">President of the Student Government</p>
+                        <small style="color:#999;">Signature: J.k.mande</small>
+                    </div>
+                </div>
+                
+                <div class="leader-card">
+                    <div class="leader-avatar">VP</div>
+                    <div>
+                        <h4>ANNA J. MINJA</h4>
+                        <p style="color:#666;">Vice President</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-area">
+                <h3>Ministries & Cabinet</h3>
+                <div id="ministers-list"></div>
+            </div>
+        </div>
+        <footer>
+            <p>&copy; 2026 EASTC Students Organization. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+        const ministers = JSON.parse(localStorage.getItem("eastc_ministers")) || [];
+        const mDiv = document.getElementById("ministers-list");
+        if(ministers.length === 0){
+            mDiv.innerHTML = "<p style='color:#888; font-size:13px;'>The Cabinet has not yet been announced by Admin.</p>";
+        } else {
+            mDiv.innerHTML = "";
+            ministers.forEach(m => {
+                mDiv.innerHTML += `
+                    <div class="info-card" style="border-left:4px solid #28a745;">
+                        <h4>${m.name}</h4>
+                        <p style="font-size:13px; color:#666;">Ministry: <strong>${m.ministry}</strong></p>
+                    </div>`;
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - EASTCSO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <nav class="nav-sidebar" id="nav-sidebar">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">ℹ️ About Us</a>
+        <a href="leaders.html">👥 Leaders</a>
+        <a href="events.html">📅 All Events</a>
+        <a href="vote.html">🗳️ Vote</a>
+        <a href="feedback.html">💬 Give Feedback</a>
+        <a href="register.html">📝 Register</a>
+        <a href="admin.html">⚙️ Admin</a>
+    </nav>
+
+    <div class="grid-container">
+        <header>
+            <div class="logo-section">
+                <img src="logo.jpg.jpeg" alt="EASTC Logo">
+                <h2>EASTCSO PORTAL</h2>
+            </div>
+            <nav class="nav-desktop">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="leaders.html">Leaders</a>
+                <a href="events.html">All Events</a>
+                <a href="vote.html">Vote</a>
+                <a href="feedback.html">Give Feedback</a>
+                <a href="register.html">Register</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+            <button class="hamburger" id="hamburger-btn">
+                <span></span><span></span><span></span>
+            </button>
+        </header>
+
+        <div class="main-container">
+            <div class="content-area">
+                <h2>📋 Student Account Registration</h2>
+                <p style="margin-bottom:20px; color:#666;">Create your account to access voting and other services. Your registration will be approved by the Admin.</p>
+                
+                <div class="form-card">
+                    <div class="profile-upload">
+                        <img id="profile-preview" src="default-avatar.png" alt="Profile Preview">
+                        <label for="reg-profile-pic" style="cursor:pointer; color:#0056b3; font-weight:bold;">📷 Upload Profile Picture</label>
+                        <input type="file" id="reg-profile-pic" accept="image/*" style="display:none;" onchange="previewProfilePic(event)">
+                    </div>
+                    
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label>Full Name:</label>
+                            <input type="text" id="reg-name" placeholder="e.g. JOHN K MANDE" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Registration Number:</label>
+                            <input type="text" id="reg-regno" placeholder="e.g. EASTC/DS/2025/XXXX" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Programme / Course:</label>
+                            <select id="reg-course" required>
+                                <option value="">-- Select Programme --</option>
+                                <option value="BDTS">BDTS - Data Science</option>
+                                <option value="BASE">BASE - Agricultural Statistics</option>
+                                <option value="BOS">BOS - Official Statistics</option>
+                                <option value="IT">IT Programmes</option>
+                                <option value="Masters">Masters Degrees</option>
+                                <option value="Certificate">Certificate</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Password:</label>
+                            <input type="password" id="reg-password" placeholder="Create a password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Confirm Password:</label>
+                            <input type="password" id="reg-confirm" placeholder="Re-enter password" required>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width:100%; background:#28a745;">Register</button>
+                    </form>
+                    <p id="reg-message" style="margin-top:15px; font-weight:bold;"></p>
+                </div>
+            </div>
+
+            <div class="sidebar-area">
+                <h3>Why Register?</h3>
+                <ul class="coz-list">
+                    <li>✅ Vote for President & Course MP</li>
+                    <li>✅ Submit anonymous feedback</li>
+                    <li>✅ Receive official announcements</li>
+                    <li>✅ Participate in student governance</li>
+                </ul>
+                <p style="margin-top:15px; font-size:13px; color:#888;">After registration, wait for Admin approval before you can log in to vote.</p>
+            </div>
+        </div>
+        <footer>
+            <p>&copy; 2026 EASTC Students Organization. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        function previewProfilePic(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                document.getElementById("profile-preview").src = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        document.getElementById("register-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const name = document.getElementById("reg-name").value.trim();
+            const regNo = document.getElementById("reg-regno").value.trim().toUpperCase();
+            const course = document.getElementById("reg-course").value;
+            const password = document.getElementById("reg-password").value;
+            const confirm = document.getElementById("reg-confirm").value;
+            const profilePic = document.getElementById("profile-preview").src;
+            const msgDiv = document.getElementById("reg-message");
+
+            if (password !== confirm) {
+                msgDiv.style.color = "red";
+                msgDiv.innerText = "Passwords do not match!";
+                return;
+            }
+            if (password.length < 4) {
+                msgDiv.style.color = "red";
+                msgDiv.innerText = "Password must be at least 4 characters.";
+                return;
+            }
+
+            const students = JSON.parse(localStorage.getItem("eastc_students")) || [];
+            if (students.some(s => s.regNo === regNo)) {
+                msgDiv.style.color = "red";
+                msgDiv.innerText = "This registration number is already registered.";
+                return;
+            }
+
+            students.push({
+                name: name,
+                regNo: regNo,
+                course: course,
+                password: password,
+                profilePic: profilePic,
+                status: "pending",
+                votedPresident: false,
+                votedParliament: false
+            });
+
+            localStorage.setItem("eastc_students", JSON.stringify(students));
+            msgDiv.style.color = "green";
+            msgDiv.innerText = "Registration successful! Wait for Admin approval.";
+            this.reset();
+            document.getElementById("profile-preview").src = "default-avatar.png";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,636 @@
+/* ============ RESET & BASE ============ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* ============ GRID CONTAINER ============ */
+.grid-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0 20px;
+}
+
+/* ============ HEADER ============ */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #0056b3;
+    color: white;
+    border-radius: 0 0 10px 10px;
+    margin-bottom: 25px;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+header .logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header .logo-section img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid white;
+    object-fit: cover;
+}
+
+header .logo-section h2 {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* ============ HAMBURGER BUTTON ============ */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 1000;
+    padding: 8px;
+}
+.hamburger span {
+    width: 28px;
+    height: 3px;
+    background: #fff;
+    margin: 4px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* ============ SIDEBAR NAVIGATION ============ */
+.nav-sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100vh;
+    background: #0056b3;
+    z-index: 999;
+    padding: 80px 20px 30px 20px;
+    transition: left 0.3s ease;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.3);
+    overflow-y: auto;
+}
+
+.nav-sidebar.active {
+    left: 0;
+}
+
+.nav-sidebar a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 15px;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.nav-sidebar a:hover {
+    background: rgba(255,255,255,0.15);
+    border-left: 3px solid #facc15;
+    color: #facc15;
+    padding-left: 20px;
+}
+
+.nav-sidebar a.active {
+    background: rgba(255,255,255,0.1);
+    border-left: 3px solid #facc15;
+}
+
+/* Overlay */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 998;
+    display: none;
+}
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* ============ DESKTOP NAVIGATION ============ */
+.nav-desktop {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-desktop a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    font-size: 0.9rem;
+    padding: 5px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-desktop a:hover {
+    color: #facc15;
+    border-bottom: 2px solid #facc15;
+}
+
+.nav-desktop a.active {
+    color: #facc15;
+    border-bottom: 2px solid #facc15;
+}
+
+/* ============ MAIN CONTENT ============ */
+.main-container {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    padding: 10px 0 30px 0;
+}
+
+.content-area {
+    flex: 2;
+}
+
+.sidebar-area {
+    flex: 1;
+}
+
+/* ============ TYPOGRAPHY ============ */
+h1 {
+    color: #0056b3;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #0056b3;
+    margin-bottom: 15px;
+    font-size: 1.6rem;
+}
+
+h3 {
+    color: #0056b3;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    font-size: 1.2rem;
+}
+
+h4 {
+    color: #0056b3;
+}
+
+p {
+    color: #555;
+    line-height: 1.7;
+}
+
+/* ============ CARDS ============ */
+.event-card,
+.announcement-card,
+.info-card,
+.leader-card,
+.candidate-card,
+.form-card {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    border-left: 4px solid #0056b3;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.event-card:hover,
+.announcement-card:hover,
+.info-card:hover,
+.leader-card:hover,
+.candidate-card:hover,
+.form-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.event-card h4,
+.announcement-card h4 {
+    color: #0056b3;
+    margin-bottom: 6px;
+}
+
+.event-card p,
+.announcement-card p {
+    color: #555;
+    font-size: 0.95rem;
+}
+
+/* ============ LEADER CARD ============ */
+.leader-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.leader-avatar {
+    width: 60px;
+    height: 60px;
+    background: #0056b3;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* ============ FORMS ============ */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0056b3;
+    box-shadow: 0 0 0 3px rgba(0,86,179,0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* ============ BUTTONS ============ */
+.btn {
+    background: #28a745;
+    color: white;
+    padding: 11px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-blue {
+    background: #007bff;
+}
+
+.btn-blue:hover {
+    background: #0069d9;
+}
+
+.btn-danger {
+    background: #dc3545;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+.btn-yellow {
+    background: #ffc107;
+    color: #333;
+}
+
+.btn-yellow:hover {
+    background: #e0a800;
+}
+
+.btn-pink {
+    background: #e83e8c;
+    color: white;
+}
+
+.btn-pink:hover {
+    background: #d63384;
+}
+
+.btn-purple {
+    background: #6f42c1;
+    color: white;
+}
+
+.btn-purple:hover {
+    background: #5a32a3;
+}
+
+/* ============ PROFILE PICTURES ============ */
+.profile-pic {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #0056b3;
+}
+
+.profile-pic-lg {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #0056b3;
+}
+
+.profile-pic-sm {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #0056b3;
+}
+
+.profile-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.profile-upload img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #0056b3;
+    background: #e8e8e8;
+}
+
+/* ============ CANDIDATE CARD ============ */
+.candidate-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+}
+
+.candidate-card .candidate-info {
+    flex: 1;
+}
+
+.candidate-card .candidate-info h4 {
+    margin-bottom: 3px;
+    color: #0056b3;
+}
+
+.candidate-card .candidate-info p {
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* ============ LISTS ============ */
+.coz-list {
+    list-style: none;
+    padding: 0;
+}
+
+.coz-list li {
+    background: white;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border-left: 4px solid #0056b3;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    font-size: 14px;
+    color: #444;
+}
+
+.coz-list li strong {
+    color: #0056b3;
+}
+
+/* ============ VOTING SECTION ============ */
+.vote-section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+.vote-section h3 {
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.vote-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+}
+
+.vote-option:hover {
+    background: #f8f9ff;
+    border-color: #0056b3;
+}
+
+.vote-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #0056b3;
+    cursor: pointer;
+}
+
+.vote-option label {
+    cursor: pointer;
+    flex: 1;
+}
+
+/* ============ LOGIN BOX ============ */
+.login-box {
+    max-width: 400px;
+    margin: 80px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.login-box img {
+    height: 70px;
+    margin-bottom: 15px;
+}
+
+.login-box h3 {
+    color: #0056b3;
+    margin-bottom: 20px;
+    border-bottom: none;
+}
+
+/* ============ ADMIN HEADER ============ */
+.admin-header {
+    background: #0056b3;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.admin-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: white;
+}
+
+/* ============ FOOTER ============ */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 2px solid #e0e0e0;
+    color: #888;
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+/* ============ RESPONSIVE DESIGN ============ */
+@media (max-width: 992px) {
+    .main-container {
+        flex-direction: column;
+    }
+    
+    .content-area,
+    .sidebar-area {
+        flex: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-desktop {
+        display: none;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.3rem;
+    }
+    
+    header {
+        border-radius: 0;
+        margin-bottom: 15px;
+    }
+    
+    header .logo-section h2 {
+        font-size: 1rem;
+    }
+    
+    .grid-container {
+        padding: 0 10px;
+    }
+    
+    .leader-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .candidate-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .vote-option {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    header .logo-section h2 {
+        font-size: 0.8rem;
+    }
+    
+    header .logo-section img {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+    
+    .admin-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+}

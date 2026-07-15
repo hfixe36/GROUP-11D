@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting - EASTCSO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <nav class="nav-sidebar" id="nav-sidebar">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">ℹ️ About Us</a>
+        <a href="leaders.html">👥 Leaders</a>
+        <a href="events.html">📅 All Events</a>
+        <a href="vote.html">🗳️ Vote</a>
+        <a href="feedback.html">💬 Give Feedback</a>
+        <a href="register.html">📝 Register</a>
+        <a href="admin.html">⚙️ Admin</a>
+    </nav>
+
+    <div class="grid-container">
+        <header>
+            <div class="logo-section">
+                <img src="logo.jpg.jpeg" alt="EASTC Logo">
+                <h2>EASTCSO PORTAL</h2>
+            </div>
+            <nav class="nav-desktop">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="leaders.html">Leaders</a>
+                <a href="events.html">All Events</a>
+                <a href="vote.html">Vote</a>
+                <a href="feedback.html">Give Feedback</a>
+                <a href="register.html">Register</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+            <button class="hamburger" id="hamburger-btn">
+                <span></span><span></span><span></span>
+            </button>
+        </header>
+
+        <div class="main-container">
+            <div class="content-area">
+                <h2>🗳️ Digital Voting Center</h2>
+                
+                <div id="voter-auth-box" style="background:#e9ecef; padding:20px; border-radius:10px; margin-bottom:25px;">
+                    <h4 style="color:#333; margin-bottom:15px;">Login to Vote</h4>
+                    <div class="form-group"><label>Registration Number:</label><input type="text" id="voter-reg" placeholder="EASTC/DS/2025/XXXX"></div>
+                    <div class="form-group"><label>Password:</label><input type="password" id="voter-pass" placeholder="Enter password"></div>
+                    <button onclick="verifyVoter()" class="btn btn-blue">Login to Vote</button>
+                    <p id="auth-status" style="margin-top:10px; font-weight:bold;"></p>
+                </div>
+
+                <div id="voting-booth" style="display:none;">
+                    <h3 style="color:#0056b3; border-bottom:2px solid #e0e0e0; padding-bottom:10px;">PRESIDENTIAL ELECTION</h3>
+                    <div id="presidential-candidates" style="margin-bottom:30px;"></div>
+
+                    <h3 style="color:#28a745; border-bottom:2px solid #e0e0e0; padding-bottom:10px;">COURSE MP ELECTION</h3>
+                    <div id="parliament-candidates"></div>
+                </div>
+            </div>
+
+            <div class="sidebar-area">
+                <h3>Live Results</h3>
+                <div id="live-results" style="background:white; padding:15px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.06);"></div>
+            </div>
+        </div>
+        <footer>
+            <p>&copy; 2026 EASTC Students Organization. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        let activeVoterReg = null;
+
+        function verifyVoter() {
+            const regNo = document.getElementById("voter-reg").value.trim().toUpperCase();
+            const pass = document.getElementById("voter-pass").value;
+            const statusDiv = document.getElementById("auth-status");
+            const booth = document.getElementById("voting-booth");
+
+            const students = JSON.parse(localStorage.getItem("eastc_students")) || [];
+            const student = students.find(s => s.regNo === regNo && s.password === pass);
+
+            if (!student) {
+                statusDiv.style.color = "red"; statusDiv.innerText = "Incorrect credentials!"; return;
+            }
+            if (student.status !== "approved") {
+                statusDiv.style.color = "orange"; statusDiv.innerText = "Your account has not been approved by Admin yet!"; return;
+            }
+
+            activeVoterReg = regNo;
+            statusDiv.style.color = "green"; statusDiv.innerText = `Welcome, ${student.name}.`;
+            booth.style.display = "block";
+            loadCandidates();
+        }
+
+        function loadCandidates() {
+            const candidates = JSON.parse(localStorage.getItem("eastc_candidates")) || [];
+            const students = JSON.parse(localStorage.getItem("eastc_students")) || [];
+            const currentStudent = students.find(s => s.regNo === activeVoterReg);
+            
+            const presContainer = document.getElementById("presidential-candidates");
+            const parlContainer = document.getElementById("parliament-candidates");
+            
+            presContainer.innerHTML = ""; parlContainer.innerHTML = "";
+
+            const votedPresident = currentStudent.votedPresident || false;
+            const votedParliament = currentStudent.votedParliament || false;
+
+            if(votedPresident) { 
+                presContainer.innerHTML = "<p style='color:green; font-weight:bold;'>✓ You have already voted for President!</p>"; 
+            }
+            if(votedParliament) { 
+                parlContainer.innerHTML = "<p style='color:green; font-weight:bold;'>✓ You have already voted for MP!</p>"; 
+            }
+
+            candidates.forEach(c => {
+                const div = document.createElement("div");
+                div.className = "candidate-card";
+                
+                const profilePic = c.profilePic || "default-avatar.png";
+                
+                div.innerHTML = `
+                    <img src="${profilePic}" alt="${c.name}" class="profile-pic">
+                    <div class="candidate-info">
+                        <h4>${c.name}</h4>
+                        <p>Position: <strong>${c.position}</strong></p>
+                    </div>`;
+
+                if (c.category === "President" && !votedPresident) {
+                    div.innerHTML += `<button onclick="castVote(${c.id}, 'President')" class="btn btn-blue" style="margin-left:auto;">Vote</button>`;
+                    presContainer.appendChild(div);
+                } else if (c.category === "MP" && !votedParliament) {
+                    div.innerHTML += `<button onclick="castVote(${c.id}, 'MP')" class="btn" style="margin-left:auto;">Vote</button>`;
+                    parlContainer.appendChild(div);
+                }
+            });
+        }
+
+        function castVote(id, type) {
+            if(!confirm("Are you sure you want to cast this vote?")) return;
+            const candidates = JSON.parse(localStorage.getItem("eastc_candidates")) || [];
+            const students = JSON.parse(localStorage.getItem("eastc_students")) || [];
+
+            const candidate = candidates.find(c => c.id === id);
+            if (candidate) candidate.votes += 1;
+
+            const student = students.find(s => s.regNo === activeVoterReg);
+            if (student) {
+                if (type === 'President') student.votedPresident = true;
+                if (type === 'MP') student.votedParliament = true;
+            }
+
+            localStorage.setItem("eastc_candidates", JSON.stringify(candidates));
+            localStorage.setItem("eastc_students", JSON.stringify(students));
+            alert("Your vote has been recorded successfully!");
+            loadCandidates();
+            showResults();
+        }
+
+        function showResults() {
+            const candidates = JSON.parse(localStorage.getItem("eastc_candidates")) || [];
+            const resDiv = document.getElementById("live-results"); 
+            resDiv.innerHTML = "";
+            if(candidates.length === 0) {
+                resDiv.innerHTML = "<p style='color:#888;'>No candidates yet.</p>";
+            } else {
+                candidates.forEach(c => {
+                    resDiv.innerHTML += `
+                        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px; padding-bottom:10px; border-bottom:1px solid #eee;">
+                            <img src="${c.profilePic || 'default-avatar.png'}" alt="${c.name}" class="profile-pic-sm">
+                            <div>
+                                <strong>${c.name}</strong> (${c.position})<br>
+                                <span style="color:#0056b3; font-weight:bold;">${c.votes} Votes</span>
+                            </div>
+                        </div>`;
+                });
+            }
+        }
+        showResults();
+    </script>
+</body>
+</html>

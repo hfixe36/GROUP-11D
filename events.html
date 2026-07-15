@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year Events Calendar - EASTCSO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <nav class="nav-sidebar" id="nav-sidebar">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">ℹ️ About Us</a>
+        <a href="leaders.html">👥 Leaders</a>
+        <a href="events.html">📅 All Events</a>
+        <a href="vote.html">🗳️ Vote</a>
+        <a href="feedback.html">💬 Give Feedback</a>
+        <a href="register.html">📝 Register</a>
+        <a href="admin.html">⚙️ Admin</a>
+    </nav>
+
+    <div class="grid-container">
+        <header>
+            <div class="logo-section">
+                <img src="logo.jpg.jpeg" alt="EASTC Logo">
+                <h2>EASTCSO PORTAL</h2>
+            </div>
+            <nav class="nav-desktop">
+                <a href="index.html">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="leaders.html">Leaders</a>
+                <a href="events.html">All Events</a>
+                <a href="vote.html">Vote</a>
+                <a href="feedback.html">Give Feedback</a>
+                <a href="register.html">Register</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+            <button class="hamburger" id="hamburger-btn">
+                <span></span><span></span><span></span>
+            </button>
+        </header>
+
+        <div class="main-container">
+            <div class="content-area">
+                <h2>📅 Upcoming Events (More than 2 weeks away)</h2>
+                <p style="margin-bottom:20px; color:#666;">Events scheduled well in advance. Once they are less than 2 weeks away, they will automatically appear on the Home page.</p>
+                <div id="future-events-list"></div>
+            </div>
+            <div class="sidebar-area">
+                <div class="info-card">
+                    <h3>About the Calendar</h3>
+                    <p style="color:#666; font-size:14px;">Here you see long‑term events set by the Admin. When they approach (less than two weeks), they will automatically move to the front page as urgent items!</p>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <p>&copy; 2026 EASTC Students Organization. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>

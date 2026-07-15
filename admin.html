@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - EASTCSO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Box -->
+    <div id="admin-login-box" style="max-width:400px; margin:80px auto; background:white; padding:30px; border-radius:10px; box-shadow:0 8px 25px rgba(0,0,0,0.1); text-align:center;">
+        <img src="logo.jpg.jpeg" alt="EASTC Logo" style="height:70px; margin-bottom:15px;">
+        <h3 style="color:#0056b3; margin-bottom:20px;">Admin Login Panel</h3>
+        <div class="form-group" style="text-align:left;">
+            <label>Admin Password:</label>
+            <input type="password" id="admin-password-input" placeholder="Enter admin password">
+        </div>
+        <button onclick="checkAdminPassword()" class="btn btn-blue" style="width:100%; margin-top:10px;">Login to System</button>
+        <p id="login-error" style="color:red; margin-top:10px; font-weight:bold;"></p>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-content" style="display:none; max-width:1200px; margin:20px auto; padding:15px;">
+        <!-- Admin Header -->
+        <div style="background:#0056b3; color:white; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; border-radius:10px; margin-bottom:20px;">
+            <div style="display:flex; align-items:center; gap:15px;">
+                <img src="logo.jpg.jpeg" alt="Logo" style="height:40px;">
+                <h2 style="margin:0; font-size:18px;">ADMIN MANAGEMENT PANEL</h2>
+            </div>
+            <button onclick="location.reload()" class="btn btn-danger" style="width:auto;">Log Out</button>
+        </div>
+        
+        <!-- Section 1: Feedback -->
+        <div class="form-card" style="margin-bottom:25px;">
+            <h3 style="color:#17a2b8;">1. Received Feedback & Suggestions</h3>
+            <div id="admin-suggestions" style="max-height:250px; overflow-y:auto;"></div>
+        </div>
+
+        <!-- Section 2: Events -->
+        <div class="form-card" style="margin-bottom:25px;">
+            <h3 style="color:#28a745;">2. Add Year Event</h3>
+            <form id="admin-event-form">
+                <div class="form-group">
+                    <label>Event Name:</label>
+                    <input type="text" id="ev-title" placeholder="e.g. Graduation Ceremony" required>
+                </div>
+                <div class="form-group">
+                    <label>Days remaining from now:</label>
+                    <input type="number" id="ev-days" placeholder="e.g. 20" required>
+                </div>
+                <button type="submit" class="btn">Post Event</button>
+            </form>
+        </div>
+
+        <!-- Section 3: Candidates -->
+        <div class="form-card" style="margin-bottom:25px;">
+            <h3 style="color:#007bff;">3. Add Election Candidates</h3>
+            <form id="admin-candidate-form">
+                <div class="profile-upload" style="margin-bottom:15px;">
+                    <img id="cand-preview" src="default-avatar.png" alt="Candidate Photo">
+                    <label for="cand-profile-pic" style="cursor:pointer; color:#0056b3; font-weight:bold;">📷 Upload Candidate Photo</label>
+                    <input type="file" id="cand-profile-pic" accept="image/*" style="display:none;" onchange="previewCandidatePic(event)">
+                </div>
+                <div class="form-group">
+                    <label>Candidate Name:</label>
+                    <input type="text" id="cand-name" placeholder="e.g. JOHN K MANDE" required>
+                </div>
+                <div class="form-group">
+                    <label>Position / Constituency:</label>
+                    <input type="text" id="cand-pos" placeholder="e.g. President or MP for BDTS" required>
+                </div>
+                <div class="form-group">
+                    <label>Election Category:</label>
+                    <select id="cand-cat">
+                        <option value="President">Presidential Election</option>
+                        <option value="MP">MP Election</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-blue">Save Candidate</button>
+            </form>
+        </div>
+
+        <!-- Section 4: Ministers -->
+        <div class="form-card" style="margin-bottom:25px;">
+            <h3 style="color:#ffc107;">4. Appoint Ministers & Ministries</h3>
+            <form id="admin-minister-form">
+                <div class="form-group">
+                    <label>Minister Name:</label>
+                    <input type="text" id="min-name" placeholder="e.g. Nesta Msola" required>
+                </div>
+                <div class="form-group">
+                    <label>Ministry:</label>
+                    <input type="text" id="min-dept" placeholder="e.g. Ministry of Loans and Welfare" required>
+                </div>
+                <button type="submit" class="btn btn-yellow">Post Minister</button>
+            </form>
+        </div>
+
+        <!-- Section 5: Announcements -->
+        <div class="form-card" style="margin-bottom:25px;">
+            <h3 style="color:#e83e8c;">5. Broadcast New Announcement</h3>
+            <form id="admin-announcement-form">
+                <div class="form-group">
+                    <label>Announcement Title:</label>
+                    <input type="text" id="ann-title" placeholder="e.g. Loan Notice" required>
+                </div>
+                <div class="form-group">
+                    <label>Full Message:</label>
+                    <textarea id="ann-message" rows="3" placeholder="Write the announcement here..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-pink">Broadcast Announcement</button>
+            </form>
+        </div>
+
+        <!-- Section 6: Approvals -->
+        <div class="form-card" style="margin-bottom:25px;">
+            <h3 style="color:#6f42c1;">6. Approve Student Registrations</h3>
+            <div id="approvals-list" style="max-height:250px; overflow-y:auto;"></div>
+        </div>
+
+        <footer style="text-align:center; padding:20px 0; color:#888;">
+            <p>&copy; 2026 EASTC Students Organization</p>
+        </footer>
+    </div>
+
+    <script>
+        const ADMIN_PASSWORD = "Admin@EASTC2026";
+        let candidateProfilePic = "default-avatar.png";
+
+        // Preview candidate picture
+        function previewCandidatePic(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                document.getElementById("cand-preview").src = reader.result;
+                candidateProfilePic = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        // Check admin password
+        function checkAdminPassword() {
+            const input = document.getElementById("admin-password-input").value;
+            if(input === ADMIN_PASSWORD) {
+                document.getElementById("admin-login-box").style.display = "none";
+                document.getElementById("admin-content").style.display = "block";
+                loadAdminData();
+            } else { 
+                document.getElementById("login-error").innerText = "Incorrect password! Try again."; 
+            }
+        }
+
+        // Load all admin data
+        function loadAdminData() {
+            // Load suggestions/feedback
+            const sugs = JSON.parse(localStorage.getItem("eastc_suggestions")) || [];
+            const sDiv = document.getElementById("admin-suggestions"); 
+            sDiv.innerHTML = "";
+            if(sugs.length === 0) {
+                sDiv.innerHTML = "<p style='color:#888; font-size:13px;'>No feedback submitted yet.</p>";
+            } else {
+                sugs.forEach((s, index) => {
+                    sDiv.innerHTML += `
+                        <div style="background:#f8f9fa; padding:12px; border-radius:6px; margin-bottom:10px; border-left:4px solid #17a2b8; position:relative;">
+                            <h5 style="color:#0056b3; margin:0 0 5px 0;">From: ${s.name} <span style="color:blue; font-size:11px;">(${s.type})</span></h5>
+                            <p style="margin:0 0 5px 0; font-size:13px; color:#555;">${s.message}</p>
+                            <small style="color:#888;">Date: ${s.date}</small>
+                            <button onclick="deleteSuggestion(${index})" style="position:absolute; top:10px; right:10px; background:red; color:white; border:none; padding:3px 8px; border-radius:3px; cursor:pointer; font-size:11px;">Delete</button>
+                        </div>`;
+                });
+            }
+
+            // Load pending approvals
+            const students = JSON.parse(localStorage.getItem("eastc_students")) || [];
+            const appDiv = document.getElementById("approvals-list");
+            appDiv.innerHTML = "";
+            const pendingStudents = students.filter(s => s.status === "pending");
+
+            if(pendingStudents.length === 0) {
+                appDiv.innerHTML = "<p style='color:#888; font-size:13px;'>No students waiting for approval.</p>";
+            } else {
+                pendingStudents.forEach(s => {
+                    appDiv.innerHTML += `
+                        <div style="display:flex; justify-content:space-between; align-items:center; background:#f8f9fa; padding:10px; border-radius:6px; margin-bottom:8px; border:1px solid #ddd;">
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <img src="${s.profilePic || 'default-avatar.png'}" alt="${s.name}" class="profile-pic-sm">
+                                <div>
+                                    <strong>${s.name}</strong> (${s.regNo})<br>
+                                    <small style="color:#555;">Course: ${s.course}</small>
+                                </div>
+                            </div>
+                            <button onclick="approveStudent('${s.regNo}')" class="btn btn-purple" style="width:auto; padding:5px 15px;">Approve</button>
+                        </div>`;
+                });
+            }
+        }
+
+        // Delete a suggestion
+        function deleteSuggestion(index) {
+            if(!confirm("Delete this feedback permanently?")) return;
+            let sugs = JSON.parse(localStorage.getItem("eastc_suggestions")) || [];
+            sugs.splice(index, 1);
+            localStorage.setItem("eastc_suggestions", JSON.stringify(sugs));
+            loadAdminData();
+        }
+
+        // Approve a student
+        function approveStudent(regNo) {
+            let students = JSON.parse(localStorage.getItem("eastc_students")) || [];
+            let student = students.find(s => s.regNo === regNo);
+            if(student) {
+                student.status = "approved";
+                localStorage.setItem("eastc_students", JSON.stringify(students));
+                alert(`Student ${regNo} has been approved successfully!`);
+                loadAdminData();
+            }
+        }
+
+        // Event form submission
+        document.getElementById("admin-event-form").addEventListener("submit", function(e){
+            e.preventDefault();
+            const events = JSON.parse(localStorage.getItem("eastc_events")) || [];
+            events.push({
+                title: document.getElementById("ev-title").value,
+                daysLeft: parseInt(document.getElementById("ev-days").value)
+            });
+            localStorage.setItem("eastc_events", JSON.stringify(events));
+            alert("Event published successfully!"); 
+            this.reset();
+        });
+
+        // Candidate form submission
+        document.getElementById("admin-candidate-form").addEventListener("submit", function(e){
+            e.preventDefault();
+            const candidates = JSON.parse(localStorage.getItem("eastc_candidates")) || [];
+            candidates.push({ 
+                id: Date.now(), 
+                name: document.getElementById("cand-name").value, 
+                position: document.getElementById("cand-pos").value, 
+                category: document.getElementById("cand-cat").value, 
+                profilePic: candidateProfilePic,
+                votes: 0 
+            });
+            localStorage.setItem("eastc_candidates", JSON.stringify(candidates));
+            alert("Candidate saved successfully!"); 
+            this.reset();
+            document.getElementById("cand-preview").src = "default-avatar.png";
+            candidateProfilePic = "default-avatar.png";
+        });
+
+        // Minister form submission
+        document.getElementById("admin-minister-form").addEventListener("submit", function(e){
+            e.preventDefault();
+            const ministers = JSON.parse(localStorage.getItem("eastc_ministers")) || [];
+            ministers.push({ 
+                name: document.getElementById("min-name").value, 
+                ministry: document.getElementById("min-dept").value 
+            });
+            localStorage.setItem("eastc_ministers", JSON.stringify(ministers));
+            alert("Minister appointed successfully!"); 
+            this.reset();
+        });
+
+        // Announcement form submission
+        document.getElementById("admin-announcement-form").addEventListener("submit", function(e){
+            e.preventDefault();
+            const announcements = JSON.parse(localStorage.getItem("eastc_announcements")) || [];
+            announcements.push({ 
+                title: document.getElementById("ann-title").value, 
+                message: document.getElementById("ann-message").value, 
+                date: new Date().toLocaleDateString() 
+            });
+            localStorage.setItem("eastc_announcements", JSON.stringify(announcements));
+            alert("Announcement broadcast successfully!"); 
+            this.reset();
+        });
+    </script>
+</body>
+</html>
